@@ -43,7 +43,7 @@ jobs:
 
       - uses: docker/setup-qemu-action@v3
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       # The site and the image come from one build, so they hold the same files and the models download once.
       - name: Build the site
