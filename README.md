@@ -23,7 +23,33 @@ Speech to text that runs in your browser.
 
 They run with [Transformers.js](https://huggingface.co/docs/transformers.js) and the ONNX runtime. The build downloads them once from Hugging Face and serves them with the app, so the page requests nothing from another site. Each model keeps the licence of its own repository.
 
-## Run it
+## Install
+
+The quickest way is to open <https://listen.zacscott.net> and install it from the browser's menu. Once it has loaded, it works without a network.
+
+To run your own copy, pick one of these.
+
+### Download a release
+
+Each [release](https://github.com/zacscott/listen/releases) has the built site, models included, as `listen-<version>.tar.gz`, about 280 MB.
+
+```bash
+tar -xzf listen-v0.1.0.tar.gz
+cd listen-v0.1.0
+python3 -m http.server 9246
+```
+
+Then open <http://localhost:9246>. Any static web server works in place of Python (see [Host it](#host-it)). Opening `index.html` as a file does not work, because browsers don't run the app's workers from a `file://` page.
+
+### Run the container
+
+```bash
+docker run --rm -p 9246:8080 ghcr.io/zacscott/listen
+```
+
+Then open <http://localhost:9246>. The image is nginx with the built site, for `linux/amd64` and `linux/arm64`. Tags follow the releases: `latest`, `0.1.0` and `0.1`.
+
+### Build from source
 
 You need Node.js 22.18 or later.
 
@@ -34,22 +60,19 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:9246>. The first run downloads about 300 MB of models into `public/models/`, and later runs reuse them.
+Then open <http://localhost:9246>. The first run downloads about 300 MB of models into `public/models/`, and later runs reuse them. `docker build -t listen .` builds the container instead.
 
-The microphone needs a secure page: `localhost` or HTTPS.
+The microphone needs a secure page: `localhost` or HTTPS. To use it from another device, put the app behind HTTPS.
 
-## Deploy it
+## Host it
 
-```bash
-npm run build
-```
-
-`dist/` is then a static site that any web server can host, under any path. Two things matter to the server:
+`npm run build` writes the site to `dist/`, which is what a release holds. It is a static site that any web server or object store can host, under any path. Three things matter to the server:
 
 - A missing file must return 404, not `index.html`. Transformers.js asks for optional model files and reads whatever comes back.
 - `.wasm` files must be served as `application/wasm`, and `.mjs` files as JavaScript.
+- `index.html`, `service-worker.js` and `manifest.webmanifest` should not be cached, so that a new release reaches people on their next visit. Everything in `assets/` has a hash in its name and can be cached forever.
 
-`npm start` builds and serves `dist/` on port 9246, to check a build.
+[`docker/nginx.conf`](docker/nginx.conf) does all three. `npm start` builds and serves `dist/` on port 9246, to check a build.
 
 ## Development
 

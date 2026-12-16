@@ -38,3 +38,6 @@ Keep each pull request to one coherent change. Describe what the change does and
    git tag v0.1.0
    git push origin v0.1.0
    ```
+
+The release workflow runs the tests and builds the site once, in the `Dockerfile`. It attaches the site to the GitHub Release as `listen-<tag>.tar.gz` with its SHA-256 checksum, and pushes the image to `ghcr.io/zacscott/listen`. The workflow stops if the tag and `package.json` disagree.
+
