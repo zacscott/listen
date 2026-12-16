@@ -1,12 +1,14 @@
 # listen
 
-Speech to text that runs in your browser.
+On device speech to text that runs entirely in a webbrowser.
 
-`listen` transcribes the microphone as you speak, or an audio or video file you pick. The models run on your device, with WebGPU where the browser has it and WebAssembly where it doesn't. No audio and no text leave the page.
+100% offline once models are loaded.
+
+The models run on your device, with WebGPU where the browser has it and WebAssembly where it doesn't.
 
 ## Features
 
-- Live transcription from the microphone, with pause and resume.
+- Live transcription from microphone, with voice activation detection.
 - Transcription of an audio or video file. A video is also scanned for slides, and each new slide is kept as an image at its place in the transcript.
 - Speakers are told apart by voice. Click a speaker's name to rename them everywhere.
 - Export as Markdown, as WebVTT subtitles, or as a `.zip` that holds both and the slide images.
