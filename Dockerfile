@@ -7,7 +7,7 @@
 #   docker buildx build --target dist --output type=local,dest=dist .
 
 # The site is the same on every platform, so it is built once, on the platform of the machine that builds.
-FROM --platform=$BUILDPLATFORM node:24-slim AS build
+FROM --platform=$BUILDPLATFORM node:26-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
