@@ -47,7 +47,7 @@ jobs:
 
       # The site and the image come from one build, so they hold the same files and the models download once.
       - name: Build the site
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: dist
@@ -79,7 +79,7 @@ jobs:
             org.opencontainers.image.description=Speech to text that runs in your browser
 
       - name: Build and push the image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
