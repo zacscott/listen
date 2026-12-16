@@ -52,14 +52,18 @@ jobs:
           context: .
           target: dist
           outputs: type=local,dest=dist
+          # Otherwise the build writes provenance.json into dist/, which is not part of the site.
+          provenance: false
           cache-to: type=gha,mode=max
 
       - name: Package the site
         run: |
           name="listen-$GITHUB_REF_NAME"
+          test -d dist/models && test -d dist/ort && test ! -e dist/provenance.json
           mv dist "$name"
-          tar -czf "$name.tar.gz" "$name"
-          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+          tar -czf "$name-site.tar.gz" "$name"
+          zip -qr "$name-site.zip" "$name"
+          sha256sum "$name-site.tar.gz" "$name-site.zip" > "$name-site.sha256"
 
       - uses: docker/login-action@v4
         with:
@@ -92,12 +96,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          files=("listen-$GITHUB_REF_NAME.tar.gz" "listen-$GITHUB_REF_NAME.tar.gz.sha256")
+          name="listen-$GITHUB_REF_NAME"
+          files=("$name-site.tar.gz" "$name-site.zip" "$name-site.sha256")
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
           else
             gh release create "$GITHUB_REF_NAME" "${files[@]}" \
               --verify-tag \
+              --notes "Download \`$name-site.tar.gz\` or \`$name-site.zip\`: the built site, models included, ready to serve or upload as it is. The *Source code* archives hold only the repository, without the models." \
               --generate-notes \
               --title "$GITHUB_REF_NAME"
           fi

@@ -39,5 +39,5 @@ Keep each pull request to one coherent change. Describe what the change does and
    git push origin v0.1.0
    ```
 
-The release workflow runs the tests and builds the site once, in the `Dockerfile`. It attaches the site to the GitHub Release as `listen-<tag>.tar.gz` with its SHA-256 checksum, and pushes the image to `ghcr.io/zacscott/listen`. The workflow stops if the tag and `package.json` disagree.
+The release workflow runs the tests and builds the site once, in the `Dockerfile`. It attaches the site to the GitHub Release as `listen-<tag>-site.tar.gz` and `.zip` with their SHA-256 checksums, and pushes the image to `ghcr.io/zacscott/listen`. The workflow stops if the tag and `package.json` disagree.
 

@@ -33,10 +33,10 @@ To run your own copy, pick one of these.
 
 ### Download a release
 
-Each [release](https://github.com/zacscott/listen/releases) has the built site, models included, as `listen-<version>.tar.gz`, about 280 MB.
+Each [release](https://github.com/zacscott/listen/releases) has the built site, models included, as `listen-<version>-site.tar.gz` and `listen-<version>-site.zip`, about 280 MB. The *Source code* archives that GitHub adds to each release hold only the repository, without the models.
 
 ```bash
-tar -xzf listen-v0.1.0.tar.gz
+tar -xzf listen-v0.1.0-site.tar.gz
 cd listen-v0.1.0
 python3 -m http.server 9246
 ```
@@ -68,7 +68,7 @@ The microphone needs a secure page: `localhost` or HTTPS. To use it from another
 
 ## Host it
 
-`npm run build` writes the site to `dist/`, which is what a release holds. It is a static site that any web server or object store can host, under any path. Three things matter to the server:
+`npm run build` writes the site to `dist/`. The folder in a release download is the same, so either can be uploaded to a server or bucket as it is. It is a static site that any web server or object store can host, under any path. Three things matter to the server:
 
 - A missing file must return 404, not `index.html`. Transformers.js asks for optional model files and reads whatever comes back.
 - `.wasm` files must be served as `application/wasm`, and `.mjs` files as JavaScript.
