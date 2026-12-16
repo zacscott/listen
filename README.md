@@ -36,8 +36,8 @@ To run your own copy, pick one of these.
 Each [release](https://github.com/zacscott/listen/releases) has the built site, models included, as `listen-<version>-site.tar.gz` and `listen-<version>-site.zip`, about 280 MB. The *Source code* archives that GitHub adds to each release hold only the repository, without the models.
 
 ```bash
-tar -xzf listen-v0.1.0-site.tar.gz
-cd listen-v0.1.0
+tar -xzf listen-v0.1.1-site.tar.gz
+cd listen-v0.1.1
 python3 -m http.server 9246
 ```
 

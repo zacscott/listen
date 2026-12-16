@@ -1,7 +1,7 @@
 {
   "name": "listen",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Speech to text that runs in your browser",
   "author": "Zac Scott",
   "homepage": "https://listen.zacscott.net",
