@@ -13,5 +13,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Speaker detection by voice, and renaming of speakers.
 - Export as Markdown, WebVTT, or a `.zip` with both and the slide images.
 - The transcript is kept in local storage, and the app works offline once loaded.
+- Releases include the built site as a download, and a container image on GitHub Container Registry.
 
 [0.1.0]: https://github.com/zacscott/listen/releases/tag/v0.1.0
