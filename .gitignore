@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# Downloaded by scripts/prepare-assets.ts.
+public/models/
+public/ort/
+
+# Partial downloads of the same script.
+*.part
+
+# Editors and operating system files
+.DS_Store
+.idea/
+.vscode/

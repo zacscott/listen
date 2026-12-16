@@ -1,0 +1,38 @@
+{
+  "name": "listen",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Speech to text that runs in your browser",
+  "author": "Zac Scott",
+  "homepage": "https://listen.zacscott.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zacscott/listen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zacscott/listen/issues"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.ts",
+    "predev": "npm run prepare-assets",
+    "dev": "vite",
+    "prebuild": "npm run prepare-assets",
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
